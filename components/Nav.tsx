@@ -67,7 +67,7 @@ export default function Nav() {
               style={{ display: "flex", alignItems: "center", gap: "11px" }}
               aria-label="Pro Max Assist home"
             >
-              <Image src="/Icon.png" alt="Pro Max Assist" width={54} height={54} priority style={{ objectFit: "contain" }} />
+              <Image src="/logo.png" alt="Pro Max Assist" width={54} height={54} priority style={{ objectFit: "contain" }} />
               <span
                 style={{
                   fontFamily: "var(--font-hanken), system-ui, sans-serif",
