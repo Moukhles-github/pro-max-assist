@@ -41,7 +41,7 @@ export default function Footer() {
         <div className="footer-top">
           <div>
             <a href="#hero" style={{ display: "flex", alignItems: "center", gap: "11px" }} aria-label="Pro Max Assist home">
-              <Image src="/Icon.png" alt="Pro Max Assist" width={34} height={34} style={{ objectFit: "contain" }} />
+              <Image src="/Icon.png" alt="Pro Max Assist" width={52} height={52} style={{ objectFit: "contain" }} />
               <span style={{ fontFamily: "var(--font-hanken, system-ui, sans-serif)", fontSize: "13.5px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#FBF9F3" }}>
                 Pro Max Assist
               </span>
