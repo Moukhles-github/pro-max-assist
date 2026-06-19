@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <linearGradient id="gL" x1="70" y1="20" x2="70" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2A7D64"/>
+      <stop offset="100%" stop-color="#07211A"/>
+    </linearGradient>
+    <linearGradient id="gR" x1="128" y1="30" x2="128" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B8D8CC"/>
+      <stop offset="60%" stop-color="#82BBA9"/>
+      <stop offset="100%" stop-color="#4E9C84"/>
+    </linearGradient>
+    <linearGradient id="gCL" x1="75" y1="105" x2="75" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E6450"/>
+      <stop offset="100%" stop-color="#07211A"/>
+    </linearGradient>
+    <linearGradient id="gCR" x1="130" y1="105" x2="130" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#82BBA9"/>
+      <stop offset="100%" stop-color="#4E9C84"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ── LEFT FIGURE (dark pine) ── -->
+  <!-- Head -->
+  <circle cx="74" cy="42" r="13" fill="url(#gL)"/>
+  <!-- Main arrow shaft up -->
+  <polygon points="58,80 90,80 82,155 66,155" fill="url(#gL)"/>
+  <!-- Arrow head pointing straight up -->
+  <polygon points="44,82 74,22 104,82" fill="url(#gL)"/>
+  <!-- Left arm arrow (going up-left) -->
+  <polygon points="64,78 36,48 22,62 50,92" fill="url(#gL)" opacity="0.85"/>
+  <!-- Arrow tip on left arm -->
+  <polygon points="14,38 38,44 30,68" fill="url(#gL)" opacity="0.85"/>
+
+  <!-- ── RIGHT FIGURE (sage green) ── -->
+  <!-- Head -->
+  <circle cx="122" cy="54" r="11" fill="url(#gR)"/>
+  <!-- Body shaft -->
+  <polygon points="112,88 132,88 126,152 118,152" fill="url(#gR)"/>
+  <!-- Arrow head pointing up -->
+  <polygon points="100,90 122,56 144,90" fill="url(#gR)"/>
+  <!-- Right arm arrow 1 (upper-right diagonal) -->
+  <polygon points="132,78 152,52 164,64 144,90" fill="url(#gR)" opacity="0.85"/>
+  <polygon points="162,40 176,62 156,66" fill="url(#gR)" opacity="0.85"/>
+  <!-- Right arm arrow 2 (wider, lower-right) -->
+  <polygon points="140,95 158,72 168,84 150,107" fill="url(#gR)" opacity="0.65"/>
+  <polygon points="174,60 184,82 164,80" fill="url(#gR)" opacity="0.65"/>
+
+  <!-- ── BOTTOM CHEVRONS (stacked M / W shapes) ── -->
+  <!-- Left dark chevron stack -->
+  <polyline points="22,168 60,128 98,160" stroke="url(#gCL)" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+  <polyline points="30,156 60,118 90,150" stroke="url(#gCL)" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+  <polyline points="38,144 60,108 82,140" stroke="url(#gCL)" stroke-width="9"  stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+  <!-- Right sage chevron stack -->
+  <polyline points="98,160 136,128 174,160" stroke="url(#gCR)" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" fill="none" opacity="0.80"/>
+  <polyline points="104,150 136,118 168,150" stroke="url(#gCR)" stroke-width="9"  stroke-linejoin="round" stroke-linecap="round" fill="none" opacity="0.65"/>
+  <polyline points="110,140 136,108 162,140" stroke="url(#gCR)" stroke-width="7"  stroke-linejoin="round" stroke-linecap="round" fill="none" opacity="0.50"/>
+</svg>

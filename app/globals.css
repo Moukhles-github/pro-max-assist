@@ -1,26 +1,232 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-pine-950: #07211A;
+  --color-pine-900: #0B2C23;
+  --color-pine-800: #103C30;
+  --color-pine-700: #164E3E;
+  --color-pine-600: #1E6450;
+  --color-pine-500: #2A7D64;
+  --color-pine-400: #4E9C84;
+  --color-pine-300: #82BBA9;
+  --color-pine-200: #B8D8CC;
+  --color-pine-100: #E1EFE9;
+  --color-cream-50: #FBF9F3;
+  --color-cream-100: #F6F2E9;
+  --color-ink-900: #14201B;
+  --color-brass-600: #9A6F31;
+  --color-brass-500: #B98A40;
+  --color-brass-400: #CFA968;
+  --color-brass-200: #ECDCBF;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  cursor: none;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: #07211A;
+  color: #FBF9F3;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  cursor: none;
+}
+
+button { cursor: none; }
+
+p { margin: 0; }
+h1, h2, h3 { margin: 0; }
+
+/* ── Grain animation ── */
+@keyframes grain-anim {
+  0%   { transform: translate(0, 0); }
+  15%  { transform: translate(-3%, -2%); }
+  30%  { transform: translate(2%, 3%); }
+  45%  { transform: translate(-2%, 2%); }
+  60%  { transform: translate(3%, -3%); }
+  75%  { transform: translate(-1%, 1%); }
+  90%  { transform: translate(1%, -1%); }
+}
+
+/* ── Hero scan line ── */
+@keyframes scan {
+  0%   { top: 6%;  opacity: 0; }
+  4%   { opacity: 1; }
+  96%  { opacity: 1; }
+  100% { top: 94%; opacity: 0; }
+}
+
+/* ── Scroll drip ── */
+@keyframes drip {
+  0%   { top: -55%; }
+  100% { top: 160%; }
+}
+
+/* ── Marquee ── */
+@keyframes mq-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── Nav book link brass rule ── */
+.nav-book {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #CFA968;
+  transition: color 0.3s;
+  font-family: 'JetBrains Mono', monospace;
+}
+.nav-book:hover { color: #ECDCBF; }
+.nav-book::after {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-book:hover::after { width: 46px; }
+
+/* ── Hero line clips ── */
+.hero-ln {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.05em;
+  margin-bottom: -0.05em;
+}
+.hero-ln > span {
+  display: block;
+  transform: translateY(110%);
+  will-change: transform;
+}
+
+/* ── Hero grid lines ── */
+.hgl {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(78,156,132,0.07) 8%,
+    rgba(78,156,132,0.1) 50%,
+    rgba(78,156,132,0.07) 92%,
+    transparent 100%
+  );
+  transform: scaleX(0);
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* ── Scroll drip track ── */
+.scroll-track {
+  width: 1px;
+  height: 58px;
+  background: rgba(184,216,204,0.13);
+  position: relative;
+  overflow: hidden;
+  flex: none;
+}
+.scroll-track::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: 55%;
+  background: linear-gradient(180deg, transparent, #CFA968);
+  animation: drip 2.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* ── Marquee fade masks ── */
+.marquee-wrap {
+  position: relative;
+  overflow: hidden;
+}
+.marquee-wrap::before,
+.marquee-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 6rem;
+  z-index: 2;
+  pointer-events: none;
+}
+.marquee-wrap::before {
+  left: 0;
+  background: linear-gradient(90deg, #0B2C23, transparent);
+}
+.marquee-wrap::after {
+  right: 0;
+  background: linear-gradient(-90deg, #0B2C23, transparent);
+}
+
+/* ── Marquee item dot ── */
+.mq-item::after {
+  content: '';
+  display: block;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: #CFA968;
+  opacity: 0.45;
+}
+
+/* ── Service row brass accent ── */
+.svc-row {
+  position: relative;
+  transition: padding-left 0.5s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s;
+  cursor: pointer;
+}
+.svc-row::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 0;
+  background: #CFA968;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.svc-row:hover {
+  padding-left: 1.75rem;
+  background: rgba(255,255,255,0.012);
+}
+.svc-row:hover::before { width: 2px; }
+
+/* ── Scan line element ── */
+.hero-scan {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(207,169,104,0.1) 18%,
+    rgba(207,169,104,0.28) 50%,
+    rgba(207,169,104,0.1) 82%,
+    transparent 100%
+  );
+  animation: scan 10s cubic-bezier(0.65, 0, 0.35, 1) infinite 2.8s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hgl { transform: none !important; }
+  .hero-ln > span { transform: none !important; }
+  .hero-scan { animation: none; opacity: 0; }
+  .scroll-track::after { animation: none; }
 }
